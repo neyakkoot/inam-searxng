@@ -1,0 +1,21 @@
+# SearXNG configuration for Inam.
+# Set SEARXNG_SECRET in Render; never commit the secret.
+use_default_settings: true
+
+server:
+  bind_address: "0.0.0.0"
+  port: 8080
+  secret_key: "${SEARXNG_SECRET}"
+  limiter: false
+  image_proxy: true
+
+search:
+  safe_search: 0
+  default_lang: "all"
+  formats:
+    - html
+    - json
+
+ui:
+  default_locale: "en"
+  query_in_title: false
