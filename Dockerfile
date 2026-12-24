@@ -1,6 +1,7 @@
 FROM searxng/searxng:latest
 
-EXPOSE 8080
+# SearXNG's official container listens on port 8080 and reads
+# configuration from /etc/searxng/settings.yml.
+COPY searxng/settings.yml /etc/searxng/settings.yml
 
-HEALTHCHECK --interval=30s --timeout=5s --start-period=45s --retries=3 \
-  CMD wget -q -O /dev/null http://127.0.0.1:8080/ || exit 1
+EXPOSE 8080
