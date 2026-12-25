@@ -1,6 +1,13 @@
 # SearXNG configuration for Inam.
 # Set SEARXNG_SECRET in Render; never commit the secret.
-use_default_settings: true
+use_default_settings:
+  engines:
+    keep_only:
+      - bing
+      - brave
+      - startpage
+      - mojeek
+      - wikipedia
 
 server:
   bind_address: "0.0.0.0"
@@ -16,13 +23,8 @@ search:
     - html
     - json
 
-# Keep multiple independent general search providers available.
-# Disable providers currently returning access/rate-limit errors.
+# Keep only the selected search providers.
 engines:
-  - name: duckduckgo
-    disabled: true
-  - name: google cse
-    disabled: true
   - name: bing
     disabled: false
   - name: brave
