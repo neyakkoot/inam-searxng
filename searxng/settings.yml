@@ -16,6 +16,24 @@ search:
     - html
     - json
 
+# Keep multiple independent general search providers available.
+# Disable providers currently returning access/rate-limit errors.
+engines:
+  - name: duckduckgo
+    disabled: true
+  - name: google cse
+    disabled: true
+  - name: bing
+    disabled: false
+  - name: brave
+    disabled: false
+  - name: startpage
+    disabled: false
+  - name: mojeek
+    disabled: false
+  - name: wikipedia
+    disabled: false
+
 ui:
   default_locale: "en"
   query_in_title: false
